@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>What Breaks First? | Typhoon ADM Workshop</title>
+  <title>What Breaks First?</title>
   <style>
     :root {
       --header-bg: #183a2d;
-      --header-active: #245240;
+      --dark-panel: #183a2d;
+      --dark-card: #214a3a;
       --page-bg: #f4f3ee;
       --card-bg: #ffffff;
       --accent: #e5c138;
       --danger: #c93b2b;
+      --ok: #256f4c;
       --ink: #1b1d1c;
-      --muted: #5b615d;
+      --muted: #555b57;
       --border: #dcdad0;
     }
 
@@ -29,7 +31,6 @@
       line-height: 1.5;
     }
 
-    /* Header matching Fix the Flip style */
     header {
       background: var(--header-bg);
       color: #ffffff;
@@ -37,7 +38,7 @@
     }
 
     .header-inner {
-      max-width: 820px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
@@ -45,7 +46,7 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 700;
       margin-bottom: 1.25rem;
     }
@@ -61,18 +62,18 @@
     .nav-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     .nav-btn {
       background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: none;
       border-radius: 10px;
-      padding: 0.75rem;
+      padding: 0.85rem 0.9rem;
       text-align: left;
       color: #ffffff;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease;
     }
 
     .nav-btn:hover {
@@ -80,8 +81,9 @@
     }
 
     .nav-btn.active {
-      background: var(--header-active);
-      border-color: var(--accent);
+      background: #ffffff;
+      color: var(--ink);
+      border-bottom: 4px solid var(--accent);
     }
 
     .nav-btn strong {
@@ -92,13 +94,16 @@
 
     .nav-btn span {
       display: block;
-      color: rgba(255, 255, 255, 0.78);
       font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.78);
     }
 
-    /* Main Content Container */
+    .nav-btn.active span {
+      color: var(--muted);
+    }
+
     main {
-      max-width: 820px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 2rem 1.25rem 4rem;
     }
@@ -121,260 +126,302 @@
     }
 
     h1 {
-      font-size: clamp(1.9rem, 5.5vw, 3rem);
-      line-height: 1.1;
+      font-size: clamp(2.1rem, 6vw, 3.1rem);
+      line-height: 1.08;
       letter-spacing: -0.02em;
-      margin: 0 0 1rem;
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      margin: 2rem 0 0.75rem;
+      margin: 0 0 1.1rem;
     }
 
     .lead {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       color: var(--muted);
       margin: 0 0 1.75rem;
     }
 
-    /* Cards & Interactive Elements */
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-    }
-
-    .policy-box {
-      border-left: 4px solid var(--header-bg);
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .stat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-
-    .stat-card:hover {
-      border-color: var(--header-bg);
-      transform: translateY(-2px);
-    }
-
-    .stat-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    .stat-question {
-      font-weight: 600;
-      margin: 0.5rem 0;
-    }
-
-    .stat-answer {
-      display: none;
-      margin-top: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px dashed var(--border);
-      color: var(--header-bg);
-      font-weight: 700;
-      font-size: 1.2rem;
-    }
-
-    .stat-card.revealed .stat-answer {
-      display: block;
-    }
-
-    .stat-card.revealed .stat-hint {
-      display: none;
-    }
-
-    .stat-hint {
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-decoration: underline;
-    }
-
-    /* Hot-Seat Timer & Roles */
-    .crisis-banner {
-      background: #fff9e6;
-      border: 1px solid #e6cf73;
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .crisis-banner strong {
-      display: block;
-      text-transform: uppercase;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      color: #7c5e00;
-      margin-bottom: 0.4rem;
-    }
-
-    .timer-bar {
-      background: var(--header-bg);
+    .dark-box {
+      background: var(--dark-panel);
       color: #ffffff;
-      border-radius: 12px;
-      padding: 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
     }
 
-    .timer-display {
-      font-size: 2.5rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
+    .dark-box h2 {
+      margin: 0 0 1rem;
+      font-size: 1.45rem;
+      color: #ffffff;
+    }
+
+    .rule-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .rule-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
       color: var(--accent);
     }
 
-    .timer-display.urgent {
-      color: #ff6b5b;
+    .rule-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .dark-disclaimer {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 1rem 0;
+    }
+
+    details.facilitator-notes {
+      margin-top: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    details.facilitator-notes summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    details.facilitator-notes summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.facilitator-notes p {
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 400;
+      font-size: 0.9rem;
+      margin: 0.65rem 0 0;
+      padding-left: 1rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    .white-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .white-card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.45rem;
+    }
+
+    .role-option {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-bottom: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+
+    .role-option:hover {
+      border-color: var(--header-bg);
+      transform: translateY(-1px);
+    }
+
+    .role-option.selected {
+      border-color: var(--header-bg);
+      background: #eef4f0;
+    }
+
+    .role-option strong {
+      display: block;
+      font-size: 1.12rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .role-option span {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .role-stats-pill {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--page-bg);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      color: var(--header-bg);
     }
 
     .btn {
       background: var(--header-bg);
       color: #ffffff;
       border: none;
-      border-radius: 8px;
-      padding: 0.65rem 1.1rem;
-      font-size: 0.95rem;
+      border-radius: 10px;
+      padding: 0.85rem 1.3rem;
+      font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-block;
     }
 
-    .btn-accent {
-      background: var(--accent);
-      color: #1b1d1c;
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .btn-outline {
       background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .sim-hud {
+      background: var(--dark-panel);
       color: #ffffff;
-    }
-
-    .role-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-
-    .role-card {
-      background: var(--card-bg);
-      border: 2px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.25rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease;
+      margin-bottom: 1.25rem;
     }
 
-    .role-card.active-seat {
-      border-color: var(--danger);
-      background: #fffafa;
+    .hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 0.75rem;
     }
 
-    .role-tag {
-      display: inline-block;
-      font-size: 0.75rem;
+    .hud-badge {
+      background: var(--accent);
+      color: var(--ink);
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.2rem 0.55rem;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
       border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .meters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .meter-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .meter-track {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.35s ease, background 0.3s ease;
+    }
+
+    .meter-fill.danger {
+      background: #ff6b5b;
+    }
+
+    .news-ticker {
+      background: #1b1d1c;
+      color: #f4f3ee;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      border-left: 4px solid var(--accent);
+    }
+
+    .news-ticker strong {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .event-alert {
+      background: #fff8e1;
+      border-left: 4px solid var(--accent);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.96rem;
+    }
+
+    .action-btn {
+      width: 100%;
+      text-align: left;
       background: var(--page-bg);
-      color: var(--header-bg);
-      margin-bottom: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      margin-bottom: 0.65rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .role-card.active-seat .role-tag {
-      background: var(--danger);
-      color: #ffffff;
+    .action-btn:hover:not(:disabled) {
+      border-color: var(--header-bg);
+      background: #eae8df;
     }
 
-    .role-card h3 {
-      margin: 0.25rem 0 0.5rem;
-      font-size: 1.15rem;
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
-    .role-card p {
-      margin: 0 0 0.75rem;
-      font-size: 0.95rem;
+    .action-btn strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .action-btn span {
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    .break-point {
-      font-size: 0.9rem;
-      background: var(--page-bg);
-      padding: 0.75rem;
+    .quiz-option {
+      display: block;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      display: none;
-    }
-
-    .role-card.active-seat .break-point {
-      display: block;
-    }
-
-    /* Voting & Synthesis */
-    .vote-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .vote-row:last-child {
-      border-bottom: none;
-    }
-
-    .vote-count {
-      font-weight: 700;
-      min-width: 70px;
-      text-align: right;
-    }
-
-    .gap-option {
-      display: block;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
       cursor: pointer;
     }
 
     textarea {
       width: 100%;
-      min-height: 90px;
+      min-height: 95px;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.75rem;
       font-family: inherit;
       font-size: 0.95rem;
       margin-top: 0.5rem;
-    }
-
-    @media (max-width: 600px) {
-      .nav-grid {
-        grid-template-columns: 1fr;
-      }
     }
   </style>
 </head>
@@ -387,278 +434,583 @@
         <span>What Breaks First?</span>
       </div>
       <nav class="nav-grid" aria-label="Workshop stages">
-        <button class="nav-btn active" onclick="switchStage('stage1', this)">
-          <strong>1 Policy & Hook</strong>
-          <span>Stats & EO 130 setup</span>
+        <button class="nav-btn" id="nav-before" onclick="switchStage('before')">
+          <strong>1 Before class</strong>
+          <span>Read and check</span>
         </button>
-        <button class="nav-btn" onclick="switchStage('stage2', this)">
-          <strong>2 Typhoon Hot-Seat</strong>
-          <span>Play the 4 roles (45s)</span>
+        <button class="nav-btn active" id="nav-during" onclick="switchStage('during')">
+          <strong>2 During class</strong>
+          <span>Play the case</span>
         </button>
-        <button class="nav-btn" onclick="switchStage('stage3', this)">
-          <strong>3 Missing Evidence</strong>
-          <span>Vote & research debrief</span>
+        <button class="nav-btn" id="nav-after" onclick="switchStage('after')">
+          <strong>3 After class</strong>
+          <span>Reflect</span>
         </button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- STAGE 1: POLICY & HOOK -->
-    <section id="stage1" class="stage-panel active">
-      <p class="kicker">20-Minute Workshop · Educational Development & Management</p>
-      <h1>Suspending in-person classes does not suspend learning. Or does it?</h1>
+    <!-- PAGE 1: BEFORE CLASS -->
+    <section id="stage-before" class="stage-panel">
+      <p class="kicker">Page 1 · Before Class · About 3 Minutes</p>
+      <h1>Suspending classes does not suspend learning. Or does it?</h1>
       <p class="lead">
-        Analyze how localized typhoon class suspension policies shift infrastructure, workload, and learning risks onto low-income school communities in the Philippines.
+        Under DepEd Order No. 022, s. 2024 and Executive Order No. 130, s. 2026, storms trigger an immediate shift to remote Alternative Delivery Modes (ADMs).
       </p>
 
-      <h2>Part 1: Stand Up / Sit Down Data Hook (3 mins)</h2>
-      <p>Click each card to reveal the baseline Philippine data behind today's typhoon scenario:</p>
-      <div class="stat-grid">
-        <div class="stat-card" onclick="this.classList.toggle('revealed')">
-          <div class="stat-label">Climate Disruptions</div>
-          <div class="stat-question">How many climate closure episodes hit Philippine schools (2022–2024)?</div>
-          <div class="stat-hint">Tap to reveal number</div>
-          <div class="stat-answer">23 climate closure episodes</div>
-        </div>
-        <div class="stat-card" onclick="this.classList.toggle('revealed')">
-          <div class="stat-label">Lost Instruction</div>
-          <div class="stat-question">How many school days were lost in SY 2023–2024 (EDCOM 2 / PIDS)?</div>
-          <div class="stat-hint">Tap to reveal number</div>
-          <div class="stat-answer">53 lost school days</div>
-        </div>
-        <div class="stat-card" onclick="this.classList.toggle('revealed')">
-          <div class="stat-label">Learning Baseline</div>
-          <div class="stat-question">What % of Filipino students meet minimum PISA reading proficiency?</div>
-          <div class="stat-hint">Tap to reveal number</div>
-          <div class="stat-answer">Only 24% proficiency</div>
-        </div>
-      </div>
-
-      <h2>Part 2: The Policy Mandate (2 mins)</h2>
-      <div class="card policy-box">
-        <strong>DepEd Order No. 022, s. 2024 & Executive Order No. 130, s. 2026</strong>
-        <p style="margin: 0.5rem 0 0;">
-          Under unified localized suspension rules, when a storm hits, schools must immediately shift from in-person classes to online or modular <strong>Alternative Delivery Modes (ADMs)</strong>, backed by make-up classes to protect mandated teaching hours.
+      <div class="white-card">
+        <h2>The ground reality</h2>
+        <p>
+          Between 2022 and 2024, Philippine schools faced <strong>23 climate closure episodes</strong> and lost <strong>53 school days</strong> in SY 2023–2024 alone. At the same time, only <strong>24% of learners</strong> meet minimum PISA reading proficiency—meaning most students cannot study complex modules alone when power and Wi-Fi drop.
         </p>
       </div>
 
-      <button class="btn" onclick="switchStage('stage2', document.querySelectorAll('.nav-btn')[1])">
-        Start Stage 2: Enter the Typhoon Hot-Seat →
-      </button>
+      <div class="white-card">
+        <h2>Quick check</h2>
+        <p style="margin-top: 0;">What is the hidden flaw behind automatic remote ADM mandates during typhoons?</p>
+        <label class="quiz-option">
+          <input type="radio" name="precheck" onclick="checkPre(false)" />
+          Schools receive unlimited emergency printing budgets whenever a signal is raised.
+        </label>
+        <label class="quiz-option">
+          <input type="radio" name="precheck" onclick="checkPre(true)" />
+          The policy assumes every household has power, dry study space, internet, and an adult free to teach during a storm.
+        </label>
+        <p id="precheck-feedback" style="font-weight: 600; margin: 0.75rem 0 0;"></p>
+      </div>
+
+      <button class="btn" onclick="switchStage('during')">Go to Page 2: Play the case →</button>
     </section>
 
-    <!-- STAGE 2: ACTIVE GAME (TYPHOON HOT-SEAT) -->
-    <section id="stage2" class="stage-panel">
-      <p class="kicker">Active Task · 8-Minute Typhoon Roleplay</p>
-      <h1>Typhoon Hot-Seat: Signal No. 2 & Exam Crunch</h1>
-
-      <div class="crisis-banner">
-        <strong>The Crisis Scenario</strong>
-        A severe typhoon (Signal No. 2) hits your town: knocking out power lines, severing internet connectivity, and flooding several streets. Your overcrowded, low-income public elementary school has already lost <strong>18 instructional days</strong> this semester, and national exams are approaching. Under DepEd Order No. 022 and EO 130, classes shift immediately to online/modular ADMs with mandatory Saturday make-up classes next month.
-      </div>
-
-      <div class="timer-bar">
-        <div>
-          <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85;">
-            Hot-Seat Speaker Timer (<span id="activeRoleLabel">Select a Role Below</span>)
-          </div>
-          <div id="timerDisplay" class="timer-display">00:45</div>
-        </div>
-        <div style="display: flex; gap: 0.5rem;">
-          <button class="btn btn-accent" onclick="startTimer()">Start 45s</button>
-          <button class="btn btn-outline" onclick="pauseTimer()">Pause</button>
-          <button class="btn btn-outline" onclick="resetTimer()">Reset</button>
-        </div>
-      </div>
-
-      <p style="margin-bottom: 1rem;">
-        <strong>Instructions:</strong> Tap a Character Card to put them in the Hot-Seat, start the 45-second timer, and explain in role how this policy fails you.
+    <!-- PAGE 2: DURING CLASS (THE GAME) -->
+    <section id="stage-during" class="stage-panel active">
+      <p class="kicker">Page 2 · During Class · About 10 Minutes</p>
+      <h1>What breaks first?</h1>
+      <p class="lead">
+        You are running an overcrowded, low-income Philippine public school in the middle of typhoon season. Eighteen school days are already gone, national exams are looming, and EO 130 demands immediate remote learning. Diagnose, choose your supports, and live with the consequences over six storm weeks.
       </p>
 
-      <div class="role-grid">
-        <div class="role-card" onclick="selectRole(this, 'Role 1: The School Principal')">
-          <span class="role-tag">Role 1</span>
-          <h3>The School Principal</h3>
-          <p>Must enforce DepEd Order No. 022 & EO 130, protect student safety, and recover 18 lost days before national exams with zero extra emergency funding.</p>
-          <div class="break-point">
-            <strong>How the policy breaks you:</strong> Crushed by pressure to meet 180 mandated teaching days without funds for storm-resilient rooms, printing supplies, or remediation.
-          </div>
+      <div class="dark-box">
+        <h2>How it works</h2>
+
+        <div class="rule-card">
+          <h3>Six storm weeks</h3>
+          <p>You launch as Signal No. 2 hits and keep adjusting until exam week. Fixing one crisis often triggers the next.</p>
         </div>
 
-        <div class="role-card" onclick="selectRole(this, 'Role 2: The Overworked Teacher')">
-          <span class="role-tag">Role 2</span>
-          <h3>The Overworked Teacher</h3>
-          <p>Must rapidly print and track emergency paper modules, manage unreturned work, and run Saturday make-up classes for struggling readers.</p>
-          <div class="break-point">
-            <strong>How the policy breaks you:</strong> Severe burnout from reprinting flood-damaged modules, chasing unreturned tasks, and working unpaid Saturdays while 76% of learners lack baseline reading fluency.
-          </div>
+        <div class="rule-card">
+          <h3>Find out first</h3>
+          <p>Directives arrive blind. Spending an Evidence Token to check real barangay outages or reading levels before acting stops your budget from going to waste.</p>
         </div>
 
-        <div class="role-card" onclick="selectRole(this, 'Role 3: The Low-Income Parent')">
-          <span class="role-tag">Role 3</span>
-          <h3>The Low-Income Parent</h3>
-          <p>Lives in a flood-prone home with unstable electricity and no Wi-Fi. Must protect family safety and recover lost daily wages during the storm.</p>
-          <div class="break-point">
-            <strong>How the policy breaks you:</strong> Power and internet are dead for online tasks, floodwater soaked the paper modules, and no adult is free to tutor children during survival and income recovery.
-          </div>
+        <div class="rule-card">
+          <h3>Tokens, budget, load, morale</h3>
+          <p>You get an Evidence Token every week, and a small budget boost every second week. Teacher stamina resets slightly, while household strain carries over.</p>
         </div>
 
-        <div class="role-card" onclick="selectRole(this, 'Role 4: Local Government Employee')">
-          <span class="role-tag">Role 4</span>
-          <h3>Local Government Employee</h3>
-          <p>Issues localized suspension orders under EO 130's three-tier system under heavy public pressure to keep kids safe and learning.</p>
-          <div class="break-point">
-            <strong>How the policy breaks you:</strong> Forced to mandate remote ADMs blind, without real-time barangay data on power outages or whether students actually learn anything at home.
-          </div>
+        <div class="rule-card">
+          <h3>Random storm shocks</h3>
+          <p>A Signal No. 2 blackout hits at launch, and secondary shocks—soaked packets, Saturday revolts, surprise audits—arrive later. Quick fixes can backfire.</p>
         </div>
+
+        <p class="dark-disclaimer">
+          The numbers are invented to make trade-offs visible. They stand for operational survival, not exam grades. Household access, teacher morale, and learning continuity reflect Philippine empirical baselines showing high disruption and limited local monitoring.
+        </p>
+
+        <details class="facilitator-notes">
+          <summary>▶ Notes for the facilitator</summary>
+          <p>
+            Let groups debate each week's trade-off (~10 minutes total). When any meter hits 0%, the game freezes and reveals which stakeholder snapped first—leading straight into Page 3's reflection on missing local evidence.
+          </p>
+        </details>
       </div>
 
-      <div style="margin-top: 1.75rem;">
-        <button class="btn" onclick="switchStage('stage3', document.querySelectorAll('.nav-btn')[2])">
-          Proceed to Stage 3: Group Vote & Debrief →
+      <!-- CHARACTER PICKER -->
+      <div id="setup-view" class="white-card">
+        <h2>Choose your character</h2>
+
+        <div class="role-option" onclick="selectStakeholder('principal', this)">
+          <strong>The School Principal</strong>
+          <span>Caught between DepEd Order No. 022, EO 130's 180-day mandate, and zero emergency funds before national exams.</span>
+          <span class="role-stats-pill">Perk: Starts with high compliance buffer</span>
+        </div>
+
+        <div class="role-option" onclick="selectStakeholder('teacher', this)">
+          <strong>The Overworked Teacher</strong>
+          <span>Printing modules at midnight, chasing unreturned packets, and running Saturday make-ups for struggling readers.</span>
+          <span class="role-stats-pill">Perk: Stronger learning recovery per action</span>
+        </div>
+
+        <div class="role-option" onclick="selectStakeholder('parent', this)">
+          <strong>The Low-Income Parent</strong>
+          <span>Bailing floodwater out of a dark house with dead phones, soaked paper packets, and lost daily wages.</span>
+          <span class="role-stats-pill">Perk: Unlocks high-trust community fixes</span>
+        </div>
+
+        <div class="role-option" onclick="selectStakeholder('lgu', this)">
+          <strong>The Local Government Employee</strong>
+          <span>Issuing localized suspension orders under public pressure without knowing which barangays actually have power.</span>
+          <span class="role-stats-pill">Perk: Starts with +1 extra Evidence Token</span>
+        </div>
+
+        <button id="start-sim-btn" class="btn" disabled onclick="startSimulation()">
+          Pick a character to start Week 1
         </button>
       </div>
-    </section>
 
-    <!-- STAGE 3: DEBRIEF & MISSING EVIDENCE -->
-    <section id="stage3" class="stage-panel">
-      <p class="kicker">Debrief & Synthesis · 7 Minutes</p>
-      <h1>Who breaks first, and what evidence is missing?</h1>
-      <p class="lead">
-        Record your group's vote and identify the single piece of local empirical data decision-makers need before mandating remote ADMs during typhoons.
-      </p>
+      <!-- LIVE GAMEPLAY SCREEN -->
+      <div id="sim-view" style="display: none;">
+        <div class="sim-hud">
+          <div class="hud-top">
+            <div>
+              <span class="hud-badge" id="round-badge">Week 1 of 6</span>
+              <strong style="margin-left: 0.5rem;" id="hud-role-name">Character</strong>
+            </div>
+            <div style="font-size: 0.9rem;">
+              Tokens: <strong style="color: var(--accent);" id="hud-tokens">1</strong> ·
+              Budget: <strong style="color: var(--accent);" id="hud-budget">3</strong>
+            </div>
+          </div>
 
-      <h2>1. Group Vote: Who Breaks First?</h2>
-      <div class="card">
-        <div class="vote-row">
-          <span><strong>The Low-Income Parent</strong> (Flooded home, zero power/data)</span>
-          <div>
-            <button class="btn" onclick="addVote('parent')">+ Vote</button>
-            <span class="vote-count" id="vote-parent">0 votes</span>
+          <div class="meters-grid">
+            <div class="meter-item">
+              <label><span>Household Access</span><span id="val-household">60%</span></label>
+              <div class="meter-track"><div class="meter-fill" id="bar-household" style="width: 60%;"></div></div>
+            </div>
+            <div class="meter-item">
+              <label><span>Teacher Morale</span><span id="val-teacher">65%</span></label>
+              <div class="meter-track"><div class="meter-fill" id="bar-teacher" style="width: 65%;"></div></div>
+            </div>
+            <div class="meter-item">
+              <label><span>Learning Mastery</span><span id="val-learning">55%</span></label>
+              <div class="meter-track"><div class="meter-fill" id="bar-learning" style="width: 55%;"></div></div>
+            </div>
+            <div class="meter-item">
+              <label><span>EO 130 Compliance</span><span id="val-policy">70%</span></label>
+              <div class="meter-track"><div class="meter-fill" id="bar-policy" style="width: 70%;"></div></div>
+            </div>
           </div>
         </div>
-        <div class="vote-row">
-          <span><strong>The Overworked Teacher</strong> (Module reprinting & Saturday burnout)</span>
-          <div>
-            <button class="btn" onclick="addVote('teacher')">+ Vote</button>
-            <span class="vote-count" id="vote-teacher">0 votes</span>
-          </div>
+
+        <div class="news-ticker" id="news-ticker" style="display: none;">
+          <strong>Live Ground Report</strong>
+          <span id="news-text"></span>
         </div>
-        <div class="vote-row">
-          <span><strong>The School Principal</strong> (Unfunded 180-day compliance pressure)</span>
-          <div>
-            <button class="btn" onclick="addVote('principal')">+ Vote</button>
-            <span class="vote-count" id="vote-principal">0 votes</span>
+
+        <div class="white-card" id="round-card">
+          <h2 id="round-title" style="margin-top: 0;">Week 1</h2>
+          <div class="event-alert" id="round-prompt"></div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <button class="action-btn" id="diagnose-btn" onclick="runDiagnosis()">
+              <strong id="diagnose-title">Scout local conditions first (1 Token)</strong>
+              <span id="diagnose-desc">Reveals hidden risks before you spend budget.</span>
+            </button>
+            <div id="diagnosis-result" style="display: none; background: #eef4f0; padding: 0.85rem; border-radius: 8px; font-size: 0.92rem; margin-top: 0.5rem;"></div>
           </div>
+
+          <div id="choices-container"></div>
         </div>
-        <div class="vote-row">
-          <span><strong>The Local Government Employee</strong> (Blind policy enforcement)</span>
-          <div>
-            <button class="btn" onclick="addVote('lgu')">+ Vote</button>
-            <span class="vote-count" id="vote-lgu">0 votes</span>
+
+        <!-- GAME OVER / END SUMMARY -->
+        <div class="white-card" id="sim-result-card" style="display: none;">
+          <h2 id="result-headline" style="margin-top: 0;">Case Closed</h2>
+          <p id="result-summary"></p>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+            <button class="btn" onclick="switchStage('after')">Go to Page 3: Reflect →</button>
+            <button class="btn btn-outline" onclick="resetSimulation()">Play again as another character</button>
           </div>
         </div>
       </div>
+    </section>
 
-      <h2>2. Identify the Missing Empirical Evidence</h2>
-      <div class="card">
-        <p style="margin-top: 0;">Select the primary research gap your group thinks would have prevented this policy failure:</p>
-        <label class="gap-option">
-          <input type="radio" name="gap" /> <strong>Gap 1:</strong> Actual student competency mastery during short-term typhoon ADM shifts
+    <!-- PAGE 3: AFTER CLASS -->
+    <section id="stage-after" class="stage-panel">
+      <p class="kicker">Page 3 · After Class · Reflect</p>
+      <h1>What broke first, and what evidence was missing?</h1>
+      <p class="lead">
+        Compare what snapped in your playthrough with the empirical evidence policymakers need before mandating remote ADMs during storms.
+      </p>
+
+      <div class="white-card">
+        <h2 style="margin-top: 0;">Your Playthrough Result</h2>
+        <p id="debrief-outcome-text" style="margin-bottom: 0;">
+          Play the case on Page 2 to see which part of the school community broke first in your run.
+        </p>
+      </div>
+
+      <div class="white-card">
+        <h2>The Missing Evidence</h2>
+        <p style="margin-top: 0; color: var(--muted);">
+          Which single piece of local data would have prevented the breakdown you experienced?
+        </p>
+        <label class="quiz-option">
+          <input type="radio" name="evidence-gap" />
+          <strong>Barangay outage &amp; flood maps:</strong> Real-time data on which homes actually have electricity and dry shelter before triggering remote ADMs.
         </label>
-        <label class="gap-option">
-          <input type="radio" name="gap" /> <strong>Gap 2:</strong> Real-time module return rates, household power/internet outages, and time-on-task
+        <label class="quiz-option">
+          <input type="radio" name="evidence-gap" />
+          <strong>Actual reading &amp; mastery checks:</strong> Measuring whether students with low reading proficiency learn anything from unguided emergency packets.
         </label>
-        <label class="gap-option">
-          <input type="radio" name="gap" /> <strong>Gap 3:</strong> Teacher hours and school funds lost to emergency module production and compliance
+        <label class="quiz-option">
+          <input type="radio" name="evidence-gap" />
+          <strong>Teacher overtime &amp; printing burn rate:</strong> Tracking unpaid hours and school funds lost to emergency module reprinting and Saturday make-ups.
         </label>
-        <label style="display: block; margin-top: 1rem; font-weight: 600;">
-          Your Group's Policy Recommendation for EO 130:
-          <textarea placeholder="Write one concrete change your group would require before triggering remote ADMs during Signal No. 2 storms..."></textarea>
+
+        <label style="display: block; margin-top: 1.1rem; font-weight: 700;">
+          Your rule change for EO 130:
+          <textarea placeholder="Write one condition you would require before forcing remote ADMs during a Signal No. 2 storm..."></textarea>
         </label>
       </div>
     </section>
   </main>
 
   <script>
-    // Navigation switching
-    function switchStage(stageId, btn) {
+    function switchStage(stage) {
       document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(stageId).classList.add('active');
-      if (btn) btn.classList.add('active');
+      document.getElementById(`stage-${stage}`).classList.add('active');
+      document.getElementById(`nav-${stage}`).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Hot-Seat 45-second Timer
-    let timeLeft = 45;
-    let timerInterval = null;
-
-    function updateTimerDisplay() {
-      const display = document.getElementById('timerDisplay');
-      const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-      const secs = String(timeLeft % 60).padStart(2, '0');
-      display.textContent = `${mins}:${secs}`;
-      if (timeLeft <= 10) {
-        display.classList.add('urgent');
+    function checkPre(isCorrect) {
+      const fb = document.getElementById('precheck-feedback');
+      if (isCorrect) {
+        fb.style.color = '#256f4c';
+        fb.textContent = 'Spot on. EO 130 assumes home learning infrastructure exists even when typhoons knock out power grids and flood living rooms.';
       } else {
-        display.classList.remove('urgent');
+        fb.style.color = '#c93b2b';
+        fb.textContent = 'Not quite. Suspension orders shift costs and workload onto teachers and families without adding emergency funds.';
       }
     }
 
-    function playBuzzer() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(440, ctx.currentTime);
-        osc.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.45);
-      } catch (e) {}
-    }
+    let selectedRole = null;
+    let state = {};
 
-    function startTimer() {
-      if (timerInterval) return;
-      if (timeLeft === 0) timeLeft = 45;
-      timerInterval = setInterval(() => {
-        if (timeLeft > 0) {
-          timeLeft--;
-          updateTimerDisplay();
-          if (timeLeft === 0) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            playBuzzer();
+    const roleConfigs = {
+      principal: { name: 'School Principal', tokens: 1, budget: 3, household: 58, teacher: 62, learning: 55, policy: 82 },
+      teacher: { name: 'Overworked Teacher', tokens: 1, budget: 2, household: 58, teacher: 52, learning: 68, policy: 65 },
+      parent: { name: 'Low-Income Parent', tokens: 1, budget: 2, household: 48, teacher: 65, learning: 52, policy: 62 },
+      lgu: { name: 'Local Gov Employee', tokens: 2, budget: 4, household: 60, teacher: 65, learning: 52, policy: 85 }
+    };
+
+    const weeksData = [
+      {
+        title: 'Week 1: Signal No. 2 Hits at Midnight',
+        prompt: 'Winds tear down power lines across three barangays. With 18 school days already lost, the LGU raises Signal No. 2 and orders immediate online and modular ADMs.',
+        diagTitle: 'Scout barangay power & flood status (1 Token)',
+        diagText: 'Scout report: 70% of low-income families have zero electricity and ankle-deep water indoors. Online portals are unreachable, and unsealed paper packets will dissolve.',
+        choices: [
+          {
+            title: 'Push full online + printed ADM rollout immediately (Cost: 1 Budget)',
+            desc: 'Looks great on district compliance reports, but forces overnight printing and leaves dark households behind.',
+            news: 'District dashboard turns green for compliance, while parents in flooded zones report phones at 4% battery and soaked worksheets.',
+            effect: (diag) => ({ budget: -1, policy: +12, teacher: -16, household: diag ? -8 : -22, learning: diag ? -2 : -12 })
+          },
+          {
+            title: 'Bag waterproof reading essentials & pause online tasks (Cost: 2 Budget)',
+            desc: 'Protects core literacy and household sanity, though central office flags the slower syllabus pace.',
+            news: 'Parents praise the waterproofed reading kits, while central monitors ask why online attendance logs are blank.',
+            effect: (diag) => ({ budget: -2, policy: -10, teacher: -4, household: diag ? +10 : +4, learning: diag ? +10 : +4 })
+          },
+          {
+            title: 'Post links on Facebook/Messenger with zero printing (Cost: 0 Budget)',
+            desc: 'Saves money and teacher sleep, but offline students vanish from class.',
+            news: 'Zero budget spent, zero printing overtime—and 70% of students never see a single assignment.',
+            effect: () => ({ budget: 0, policy: +4, teacher: +6, household: -24, learning: -18 })
           }
-        }
-      }, 1000);
+        ]
+      },
+      {
+        title: 'Week 2: The Muddy Module Return',
+        prompt: 'The storm clears, leaving knee-deep mud. Only 32% of modules come back, half of them smeared with floodwater.',
+        diagTitle: 'Check actual reading comprehension on returned work (1 Token)',
+        diagText: 'Scout report: Even among returned packets, 76% of students copied answers blindly because nobody at home could explain the instructions.',
+        choices: [
+          {
+            title: 'Reprint all damaged packets immediately (Cost: 2 Budget)',
+            desc: 'Replaces lost materials fast, but drains your ink budget and pushes teachers toward exhaustion.',
+            news: 'School copiers overheat at 9 PM as teachers staple 600 replacement packets out of pocket.',
+            effect: (diag) => ({ budget: -2, policy: +10, teacher: -22, household: +8, learning: diag ? +8 : +2 })
+          },
+          {
+            title: 'Set up 15-minute barangay reading circles in dry chapels (Cost: 1 Budget)',
+            desc: 'Directly fixes the reading gap without mass printing, though it bends strict remote-only rules.',
+            news: 'Small groups gather on dry benches for live reading help; test scores jump while paperwork lags.',
+            effect: (diag) => ({ budget: -1, policy: -10, teacher: -6, household: +8, learning: diag ? +15 : +8 })
+          },
+          {
+            title: 'Issue missing-work warnings to parents (Cost: 0 Budget)',
+            desc: 'Forces compliance on paper while families are still rebuilding roofs and finding day labor.',
+            news: 'Parents express frustration: "We are drying out our beds, not running a home school."',
+            effect: () => ({ budget: 0, policy: +8, teacher: -4, household: -22, learning: -12 })
+          }
+        ]
+      },
+      {
+        title: 'Week 3: The Saturday Make-Up Mandate',
+        prompt: 'To claw back the 18 lost days before national exams, the division orders mandatory Saturday make-up classes across all grades.',
+        diagTitle: 'Survey teacher burnout & weekend child labor (1 Token)',
+        diagText: 'Scout report: Teachers are logging 15 unpaid overtime hours a week, and 40% of older kids help parents sell goods or clean up on Saturdays.',
+        choices: [
+          {
+            title: 'Enforce full-day Saturday classes with strict roll call (Cost: 1 Budget)',
+            desc: 'Hits the 180-day target on paper, but sparks heavy absenteeism and teacher burnout.',
+            news: 'Half the seats are empty on Saturday morning, and two teachers file emergency medical leave by Monday.',
+            effect: (diag) => ({ budget: -1, policy: +14, teacher: diag ? -16 : -26, household: -16, learning: +2 })
+          },
+          {
+            title: 'Run short 2-hour targeted literacy clinics for struggling readers (Cost: 1 Budget)',
+            desc: 'Keeps teachers sane and boosts real learning, at the expense of official contact-hour quotas.',
+            news: 'Focused morning clinics lift reading confidence without breaking teacher morale.',
+            effect: (diag) => ({ budget: -1, policy: -12, teacher: +8, household: +6, learning: diag ? +14 : +8 })
+          },
+          {
+            title: 'Cancel Saturdays and send double take-home packets (Cost: 0 Budget)',
+            desc: 'Gives teachers their weekend back, but dumps double homework onto powerless homes.',
+            news: 'Teachers finally get rest, while kitchen tables overflow with unguided worksheets.',
+            effect: () => ({ budget: 0, policy: -6, teacher: +10, household: -20, learning: -14 })
+          }
+        ]
+      },
+      {
+        title: 'Week 4: Surprise District Compliance Audit',
+        prompt: 'Inspectors arrive asking for proof that learning never stopped during the typhoon closures. Rumors of another low-pressure area swirl on the radio.',
+        diagTitle: 'Audit gap between paper completion and real mastery (1 Token)',
+        diagText: 'Scout report: Official logs claim 90% ADM participation, but quick diagnostic checks show mastery actually dropped 25% in flooded zones.',
+        choices: [
+          {
+            title: 'Present polished ADM completion logs & prep next packet wave (Cost: 1 Budget)',
+            desc: 'Keeps inspectors happy, but hides the learning loss and exhausts staff.',
+            news: 'Inspectors applaud the neat binders while teachers quietly wonder how students will pass next month’s exam.',
+            effect: () => ({ budget: -1, policy: +14, teacher: -16, household: -12, learning: -8 })
+          },
+          {
+            title: 'Show real outage & reading loss data to request flexible pacing (Cost: 1 Budget)',
+            desc: 'Honest evidence relieves pressure on families and staff, though auditors dock compliance points.',
+            news: 'Your local data sparks a heated debate at the division office over whether EO 130 needs storm exemptions.',
+            effect: (diag) => ({ budget: -1, policy: diag ? -6 : -16, teacher: +12, household: +12, learning: +10 })
+          },
+          {
+            title: 'Keep quiet and stretch existing supplies (Cost: 0 Budget)',
+            desc: 'Avoids conflict today, leaving every vulnerability exposed for the next storm.',
+            news: 'The audit passes quietly, but morale and household resilience keep eroding.',
+            effect: () => ({ budget: 0, policy: -2, teacher: -10, household: -10, learning: -10 })
+          }
+        ]
+      },
+      {
+        title: 'Week 5: Flash Flood & Pre-Exam Panic',
+        prompt: 'A sudden evening downpour floods the main access road seven days before national exams. Parents panic about grades; teachers panic about unfinished competencies.',
+        diagTitle: 'Map which households are stranded tonight (1 Token)',
+        diagText: 'Scout report: Two riverside puroks are cut off, while upland homes still have power and dry roads.',
+        choices: [
+          {
+            title: 'Trigger universal remote ADM across all barangays (Cost: 1 Budget)',
+            desc: 'Treats every student identically under EO 130, penalizing stranded riverside families.',
+            news: 'Upland students log in smoothly; riverside students lose another week of exam prep.',
+            effect: (diag) => ({ budget: -1, policy: +12, teacher: -12, household: diag ? -10 : -20, learning: -8 })
+          },
+          {
+            title: 'Deploy targeted exam-prep kits to flooded zones & hold open classes for dry zones (Cost: 2 Budget)',
+            desc: 'Matches response to real local conditions, though it takes heavy coordination.',
+            news: 'Differentiated response keeps both upland and riverside learners on track for exam week.',
+            effect: (diag) => ({ budget: -2, policy: -6, teacher: -6, household: diag ? +12 : +6, learning: diag ? +14 : +8 })
+          },
+          {
+            title: 'Suspend everything until roads dry (Cost: 0 Budget)',
+            desc: 'Protects safety and teacher rest, but triggers sharp compliance penalties before exams.',
+            news: 'Everyone stays safe and dry, while division supervisors issue a formal compliance warning.',
+            effect: () => ({ budget: 0, policy: -18, teacher: +10, household: +8, learning: -10 })
+          }
+        ]
+      },
+      {
+        title: 'Week 6: National Exam Week & Final Reckoning',
+        prompt: 'Exam papers are unsealed as another tropical depression forms offshore. Your school’s survival over the last six weeks is now on the table.',
+        diagTitle: 'Compile final community impact report (1 Token)',
+        diagText: 'Scout report: You now have hard evidence of how household power, teacher hours, and reading levels interacted across all six weeks.',
+        choices: [
+          {
+            title: 'Lock in strict EO 130 remote ADM protocol for the next storm (Cost: 1 Budget)',
+            desc: 'Maintains administrative order, pushing the heaviest burden onto homes and teachers.',
+            news: 'The system holds on paper—until the next Signal No. 2 tests who still has energy left.',
+            effect: () => ({ budget: -1, policy: +10, teacher: -16, household: -16, learning: -6 })
+          },
+          {
+            title: 'Propose evidence-gated ADM rules tied to local power & reading baselines (Cost: 1 Budget)',
+            desc: 'Reforms how suspensions work using your 6-week data, trading short-term compliance points for real sustainability.',
+            news: 'Your school becomes a test case for evidence-based storm policies before remote ADMs are triggered.',
+            effect: (diag) => ({ budget: -1, policy: diag ? -4 : -14, teacher: +12, household: +12, learning: +12 })
+          },
+          {
+            title: 'Finish exams with no policy changes (Cost: 0 Budget)',
+            desc: 'Gets through exam week on fumes.',
+            news: 'Exams conclude, leaving teachers exhausted and low-income families bracing for the next typhoon.',
+            effect: () => ({ budget: 0, policy: 0, teacher: -10, household: -10, learning: -8 })
+          }
+        ]
+      }
+    ];
+
+    function selectStakeholder(roleKey, el) {
+      selectedRole = roleKey;
+      document.querySelectorAll('.role-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      const btn = document.getElementById('start-sim-btn');
+      btn.disabled = false;
+      btn.textContent = `Launch Week 1 as ${roleConfigs[roleKey].name} →`;
     }
 
-    function pauseTimer() {
-      clearInterval(timerInterval);
-      timerInterval = null;
+    function startSimulation() {
+      if (!selectedRole) return;
+      const cfg = roleConfigs[selectedRole];
+      state = {
+        week: 1,
+        tokens: cfg.tokens,
+        budget: cfg.budget,
+        household: cfg.household,
+        teacher: cfg.teacher,
+        learning: cfg.learning,
+        policy: cfg.policy,
+        diagnosedThisWeek: false
+      };
+      document.getElementById('setup-view').style.display = 'none';
+      document.getElementById('sim-view').style.display = 'block';
+      document.getElementById('sim-result-card').style.display = 'none';
+      document.getElementById('round-card').style.display = 'block';
+      document.getElementById('news-ticker').style.display = 'none';
+      document.getElementById('hud-role-name').textContent = cfg.name;
+      renderWeek();
     }
 
-    function resetTimer() {
-      pauseTimer();
-      timeLeft = 45;
-      updateTimerDisplay();
+    function clamp(val) {
+      return Math.max(0, Math.min(100, val));
     }
 
-    function selectRole(card, roleTitle) {
-      document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active-seat'));
-      card.classList.add('active-seat');
-      document.getElementById('activeRoleLabel').textContent = roleTitle;
-      resetTimer();
+    function updateHUD() {
+      document.getElementById('round-badge').textContent = `Week ${state.week} of 6`;
+      document.getElementById('hud-tokens').textContent = state.tokens;
+      document.getElementById('hud-budget').textContent = state.budget;
+
+      ['household', 'teacher', 'learning', 'policy'].forEach(m => {
+        const val = clamp(state[m]);
+        state[m] = val;
+        document.getElementById(`val-${m}`).textContent = `${val}%`;
+        const bar = document.getElementById(`bar-${m}`);
+        bar.style.width = `${val}%`;
+        if (val <= 25) bar.classList.add('danger');
+        else bar.classList.remove('danger');
+      });
     }
 
-    // Live Voting Counter
-    const votes = { parent: 0, teacher: 0, principal: 0, lgu: 0 };
-    function addVote(role) {
-      votes[role]++;
-      const count = votes[role];
-      document.getElementById(`vote-${role}`).textContent = `${count} ${count === 1 ? 'vote' : 'votes'}`;
+    function renderWeek() {
+      updateHUD();
+      state.diagnosedThisWeek = false;
+      const w = weeksData[state.week - 1];
+      document.getElementById('round-title').textContent = w.title;
+      document.getElementById('round-prompt').textContent = w.prompt;
+      document.getElementById('diagnosis-result').style.display = 'none';
+
+      const diagBtn = document.getElementById('diagnose-btn');
+      document.getElementById('diagnose-title').textContent = w.diagTitle;
+      document.getElementById('diagnose-desc').textContent = 'Reveals hidden barangay and classroom constraints before you spend budget.';
+      diagBtn.disabled = state.tokens < 1;
+
+      const container = document.getElementById('choices-container');
+      container.innerHTML = '';
+      w.choices.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'action-btn';
+        const costMatch = c.title.match(/Cost: (\d+)/);
+        const cost = costMatch ? parseInt(costMatch[1], 10) : 0;
+        if (state.budget < cost) btn.disabled = true;
+        btn.innerHTML = `<strong>${c.title}</strong><span>${c.desc}</span>`;
+        btn.onclick = () => makeChoice(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function runDiagnosis() {
+      if (state.tokens < 1 || state.diagnosedThisWeek) return;
+      state.tokens -= 1;
+      state.diagnosedThisWeek = true;
+      updateHUD();
+      document.getElementById('diagnose-btn').disabled = true;
+      const res = document.getElementById('diagnosis-result');
+      res.style.display = 'block';
+      res.textContent = weeksData[state.week - 1].diagText;
+    }
+
+    function checkBreakage() {
+      if (state.household <= 0) return 'Low-Income Households broke first: power outages, flooding, and lost wages made home-based ADMs impossible.';
+      if (state.teacher <= 0) return 'Overworked Teachers broke first: unpaid module reprinting, unreturned work, and Saturday make-ups triggered total burnout.';
+      if (state.learning <= 0) return 'Student Learning Mastery broke first: without electricity or reading support, remote ADMs became empty paper compliance.';
+      if (state.policy <= 0) return 'EO 130 Policy Compliance broke first: the school failed to meet mandated teaching hours and district reporting rules.';
+      return null;
+    }
+
+    function makeChoice(choiceIdx) {
+      const w = weeksData[state.week - 1];
+      const choice = w.choices[choiceIdx];
+      const delta = choice.effect(state.diagnosedThisWeek);
+
+      state.budget = Math.max(0, state.budget + (delta.budget || 0));
+      state.household += delta.household || 0;
+      state.teacher += delta.teacher || 0;
+      state.learning += delta.learning || 0;
+      state.policy += delta.policy || 0;
+      updateHUD();
+
+      const ticker = document.getElementById('news-ticker');
+      ticker.style.display = 'block';
+      document.getElementById('news-text').textContent = choice.news;
+
+      const broken = checkBreakage();
+      if (broken || state.week >= 6) {
+        finishSimulation(broken);
+      } else {
+        state.week += 1;
+        state.tokens += 1;
+        if (state.week % 2 === 1) state.budget += 2;
+        else state.budget += 1;
+        renderWeek();
+      }
+    }
+
+    function finishSimulation(brokenReason) {
+      document.getElementById('round-card').style.display = 'none';
+      const resCard = document.getElementById('sim-result-card');
+      resCard.style.display = 'block';
+
+      const headline = document.getElementById('result-headline');
+      const summary = document.getElementById('result-summary');
+      const debriefText = document.getElementById('debrief-outcome-text');
+
+      if (brokenReason) {
+        headline.textContent = `System Breakdown in Week ${state.week}`;
+        summary.textContent = brokenReason;
+        debriefText.textContent = `Playing as ${roleConfigs[selectedRole].name}, your system broke in Week ${state.week}: ${brokenReason}`;
+      } else {
+        const scores = [
+          { label: 'Low-Income Household Access', val: state.household },
+          { label: 'Teacher Morale', val: state.teacher },
+          { label: 'Student Learning Mastery', val: state.learning },
+          { label: 'EO 130 Policy Compliance', val: state.policy }
+        ].sort((a, b) => a.val - b.val);
+
+        headline.textContent = 'Made It to Exam Week — Barely';
+        summary.textContent = `You survived all 6 storm weeks, but ${scores[0].label} dropped to ${scores[0].val}% while ${scores[1].label} fell to ${scores[1].val}%. Even when schools comply on paper, hidden trade-offs absorb the shock.`;
+        debriefText.textContent = `Playing as ${roleConfigs[selectedRole].name}, your weakest link after 6 storm weeks was ${scores[0].label} (${scores[0].val}%).`;
+      }
+    }
+
+    function resetSimulation() {
+      document.getElementById('sim-view').style.display = 'none';
+      document.getElementById('setup-view').style.display = 'block';
+      document.getElementById('news-ticker').style.display = 'none';
     }
   </script>
 </body>
